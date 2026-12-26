@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10121b">
+  <title>峠ドライブ — MIDNIGHT RUN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Japanese mountain pass driving game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Midnight Run home"><span class="brand-mark">峠</span><span class="brand-name">MIDNIGHT<span> / RUN</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>HAKONE · ROUTE 08</span><span class="meta-divider"></span><span id="clock">23:48</span></div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound"><span id="soundIcon">♫</span><small>SOUND</small></button>
+    </header>
+
+    <section class="intro screen active" id="intro">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span> JAPAN · MOUNTAIN PASS · 1988</p>
+        <h1>峠を<span>越えろ。</span></h1>
+        <p class="subtitle">Chase the last light through the mountains.</p>
+        <p class="intro-description">箱根の峠道、午前零時。<br>走り抜けた先に、朝が待っている。</p>
+        <button class="start-button" id="startButton"><span>DRIVE NOW</span><b>↗</b></button>
+        <div class="key-guide"><span class="key">←</span><span class="key">→</span><span class="guide-text">STEER</span><span class="guide-separator">·</span><span class="key">SPACE</span><span class="guide-text">NITRO</span></div>
+      </div>
+      <div class="intro-note"><span class="note-line"></span><span>夜明けまで、あと少し。</span></div>
+      <div class="vertical-label">箱根 · 神奈川県</div>
+      <div class="scroll-hint"><span>SCROLL TO THE SUMMIT</span><i></i></div>
+    </section>
+
+    <section class="hud screen" id="hud" aria-live="polite">
+      <div class="hud-left"><div class="hud-label">DISTANCE</div><div class="distance"><span id="distance">0.0</span><small>KM</small></div><div class="route-track"><i id="routeProgress"></i><span class="route-dot"></span></div><div class="route-caption"><span>HAKONE</span><span>SUMMIT</span></div></div>
+      <div class="hud-center"><div class="combo" id="combo">NICE LINE <b>× 1</b></div><div class="speed-wrap"><span id="speed">000</span><small>KM/H</small></div><div class="gear">MT · <b id="gear">03</b></div></div>
+      <div class="hud-right"><div class="hud-label">NITRO</div><div class="nitro-meter"><i id="nitroFill"></i></div><div class="nitro-hint">HOLD <b>SPACE</b></div><div class="score-label">SCORE <b id="score">000000</b></div></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+    <section class="pause-panel" id="pausePanel"><p class="eyebrow">A MOMENT OF QUIET</p><h2>PAUSED<span>。</span></h2><button class="resume-button" id="resumeButton">BACK TO THE ROAD <b>↗</b></button><div class="pause-tip">ESC TO RESUME</div></section>
+    <section class="result-panel" id="resultPanel"><p class="eyebrow">THE SUN IS COMING UP</p><h2>RUN<br><span>COMPLETE</span></h2><div class="result-score"><small>FINAL SCORE</small><strong id="finalScore">000000</strong></div><button class="start-button" id="retryButton"><span>DRIVE AGAIN</span><b>↗</b></button></section>
+    <footer class="bottom-bar"><span>深夜のドライブへようこそ</span><span>EST. 1988 <i>✳</i> KEEP YOUR LINE</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
